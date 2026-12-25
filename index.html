@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 - العد التنازلي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #f3dfbe;
+      font-family: 'Amiri', serif;
+      background: radial-gradient(circle at top, #52141e 0%, #2b0910 55%, #180408 100%);
+      overflow: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* نقاط مضيئة خفيفة في الخلفية */
+    .sparkle {
+      position: absolute;
+      background: rgba(243, 223, 190, 0.7);
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1.2); }
+    }
+
+    .container {
+      z-index: 2;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .year {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.5rem, 12vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #ebd5b0;
+      text-shadow: 0 4px 20px rgba(235, 213, 176, 0.25);
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 5px;
+      color: #d6bc93;
+      margin-top: 8px;
+      margin-bottom: 28px;
+    }
+
+    .title-ar {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 26px;
+      color: #f5e6cb;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr; /* ليبقى الترتيب: يوم - ساعة - دقيقة - ثانية */
+      margin-bottom: 35px;
+    }
+
+    .time-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 74px;
+    }
+
+    .num {
+      width: 100%;
+      padding: 14px 0;
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #f3dfbe;
+      background: rgba(65, 16, 25, 0.7);
+      border: 1px solid rgba(235, 213, 176, 0.35);
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .label {
+      margin-top: 8px;
+      font-size: 1.05rem;
+      color: #d8c3a2;
+    }
+
+    .note {
+      font-size: 1.25rem;
+      color: #e6d2b3;
+      opacity: 0.9;
+      margin-top: 10px;
+    }
+
+    /* شكل الهدية بعد فتحها */
+    .gift-section {
+      display: none;
+      background: rgba(58, 13, 21, 0.85);
+      border: 1px solid rgba(235, 213, 176, 0.45);
+      border-radius: 18px;
+      padding: 35px 25px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gift-icon {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+    }
+
+    .gift-title {
+      font-size: 2rem;
+      color: #f3dfbe;
+      margin-bottom: 15px;
+    }
+
+    .gift-message {
+      font-size: 1.35rem;
+      line-height: 1.8;
+      color: #faeeda;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- قسم العدّاد التنازلي -->
+    <div id="countdown-view">
+      <div class="year">2027</div>
+      <div class="subtitle">NEW YEAR</div>
+      <div class="title-ar">العد التنازلي</div>
+
+      <div class="countdown">
+        <div class="time-box">
+          <div class="num" id="days">00</div>
+          <div class="label">يوم</div>
+        </div>
+        <div class="time-box">
+          <div class="num" id="hours">00</div>
+          <div class="label">ساعة</div>
+        </div>
+        <div class="time-box">
+          <div class="num" id="minutes">00</div>
+          <div class="label">دقيقة</div>
+        </div>
+        <div class="time-box">
+          <div class="num" id="seconds">00</div>
+          <div class="label">ثانية</div>
+        </div>
+      </div>
+
+      <div class="note">الهدية ستُفتح ليلة 31 ديسمبر الساعة 12</div>
+    </div>
+
+    <!-- قسم الرسالة/الهدية (يظهر تلقائياً عند الصفر) -->
+    <div id="gift-view" class="gift-section">
+      <div class="gift-icon">🎁</div>
+      <h2 class="gift-title">كل عام وأنت بخير</h2>
+      <p class="gift-message">
+        اكتب هنا رسالتك أو المعايدة التي تريدها أن تظهر.<br>
+        سنة 2027 سعيدة مليئة بالخير والفرح وتحقيق الأمنيات!
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // 1. غيّر التاريخ والوقت هنا إذا أردت (مثال: 1 يناير 2027 الساعة 00:00)
+    const targetDate = new Date("2027-01-01T00:00:00").getTime();
+
+    const countdownView = document.getElementById("countdown-view");
+    const giftView = document.getElementById("gift-view");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        countdownView.style.display = "none";
+        giftView.style.display = "block";
+        clearInterval(timer);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+
+    // إنشاء نقاط مضيئة عشوائية في الخلفية
+    for (let i = 0; i < 35; i++) {
+      const dot = document.createElement("div");
+      dot.className = "sparkle";
+      const size = Math.random() * 4 + 2;
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.top = Math.random() * 100 + "%";
+      dot.style.left = Math.random() * 100 + "%";
+      dot.style.animationDelay = Math.random() * 3 + "s";
+      document.body.appendChild(dot);
+    }
+  </script>
+</body>
+</html>
